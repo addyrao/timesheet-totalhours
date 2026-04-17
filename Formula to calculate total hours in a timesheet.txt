@@ -1,0 +1,15 @@
+=SUM(
+	BYCOL(	A40:G40,
+		LAMBDA(cell, 
+			IFERROR(
+				LET(parts, REGEXEXTRACT(cell, "\n\s*([0-9:]+)\s*(am|pm)?\s*-\s*(([0-9:]+)\s*(am|pm))"), 
+						start_num, INDEX(parts, 1, 1), 
+						start_suf, INDEX(parts, 1, 2), 
+						end_full, INDEX(parts, 1, 3), 
+						end_suf, INDEX(parts, 1, 5), 
+						startTime, TIMEVALUE(start_num & IF(ISBLANK(start_suf), end_suf, start_suf)), 
+						endTime, TIMEVALUE(end_full), actualStart, IF(startTime > endTime, 
+						TIMEVALUE(start_num & IF(end_suf="pm", "am", "pm")), startTime), (endTime - actualStart) * 24 ), 0)
+			)
+		)
+)
